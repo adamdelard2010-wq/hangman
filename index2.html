@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -78,7 +79,7 @@
     <script>
         var wrongArray = []
         var numberOfTries = 6
-        var wordsArray = ["banana","coconut","chicken","hangman","table","word","chair","computer","bread","plate","code","game"];
+        var wordsArray = ["banana","coconut","chicken","hangman","table","word","chair","computer","bread","plate","code","game","nuts","orange","yellow"];
         var randomWord = wordsArray[Math.floor(Math.random()*6)];
         var answerArray = [];
         for (let i = 0; i < randomWord.length; i++) {
@@ -91,7 +92,7 @@
                 var guessedLetter = gessedLetter.toLowerCase()
                 document.getElementById("input").value = ""
                 if(guessedLetter.length !== 1){
-                    document.getElementById("label").textContent = "Please enter one character."
+                    document.getElementById("label").textContent = "Please enter one letter."
                     return
                 } else{
                     for (let j = 0; j < randomWord.length; j++) {
@@ -138,8 +139,7 @@
                     document.getElementById("booboo").textContent = `Number of tries left: ${numberOfTries}`
                     document.getElementById("baabaa").textContent = `Letters wrongly guessed: ${wrongArray.join(", ")}`
                 }
-                    }
-                     
+                    }            
     </script>
 </body>
 </html>
