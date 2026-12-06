@@ -1,0 +1,145 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        h1{
+            text-align: center;
+            font-size: 5em;
+            font-family: sans-serif;
+        }
+        h2{
+            text-align: center;
+            font-family: sans-serif;
+            font-size: 3em;
+        }
+        label{
+            font-family: sans-serif;
+            font-size: 2em;
+        }
+        input{
+            font-size: 2em;
+        }
+        button{
+            font-size: 2em;
+            border-radius: 10px;
+            transition: 0.2s ease;
+            background-color: greenyellow;
+        }
+        button:hover{
+            transform: scale(1.05);
+        }
+        button:active{
+            transform: scale(0.95);
+        }
+        #h1{
+            font-size: 3em;
+        }
+        #bottun{
+            font-size: 2em;
+            border-radius: 10px;
+            transition: 0.2s ease;
+            display: none;
+            background-color: greenyellow;
+        }
+        #bottun:hover{
+            transform: scale(1.05);
+        }
+        #bottun.active{
+            transform: scale(0.95);
+        }
+        #div{
+            display: flex;
+            justify-content: center;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hangman Game</h1>
+    <br><br>
+    <h2 id="blanks"></h2>
+    <div>
+        <label id="label">Please enter a letter:</label>
+        <input id="input">
+        <button id="submitButton">Submit</button>
+        <br>
+        <h1 id="h1"></h1>
+        <br>
+        <div id="div"></div>
+        <h2 id="booboo">Number of tries: 6</h2>
+        <h2 id="baabaa">Letters wrongly guessed:</h2>
+        <a href="index.html"><button id="bottun">Return to home page</button></a>
+        </div>
+    </div>
+    <script>
+        var wrongArray = []
+        var numberOfTries = 6
+        var wordsArray = ["banana","coconut","chicken","hangman","table","word","chair","computer","bread","plate","code","game"];
+        var randomWord = wordsArray[Math.floor(Math.random()*6)];
+        var answerArray = [];
+        for (let i = 0; i < randomWord.length; i++) {
+            answerArray[i] = "_"
+        }
+        var remainingLetters = randomWord.length
+        document.getElementById("blanks").textContent = answerArray.join(" ")
+        document.getElementById("submitButton").onclick = function(){
+                var gessedLetter = document.getElementById("input").value
+                var guessedLetter = gessedLetter.toLowerCase()
+                document.getElementById("input").value = ""
+                if(guessedLetter.length !== 1){
+                    document.getElementById("label").textContent = "Please enter one character."
+                    return
+                } else{
+                    for (let j = 0; j < randomWord.length; j++) {
+                    if (randomWord[j] === guessedLetter && answerArray[j] !== "_") {
+                        document.getElementById("label").textContent = `Sorry, ${gessedLetter} is already in the word. Please choose another letter.`
+                    } else if(randomWord[j] === guessedLetter && answerArray[j] === "_"){
+                        answerArray[j] = guessedLetter
+                        document.getElementById("blanks").textContent = answerArray.join(" ")
+                        remainingLetters--
+                        document.getElementById("label").textContent = `Well done! ${gessedLetter} is in the word!` 
+                        if(remainingLetters === 0){
+                            document.getElementById("h1").textContent = `Well done! The word was ${randomWord}!`
+                            document.getElementById("bottun").style.display = "block"
+                            document.getElementById("booboo").style.display = "none"
+                            document.getElementById("baabaa").style.display = "none"
+                            document.getElementById("input").style.display = "none"
+                            document.getElementById("label").style.display = "none"
+                            document.getElementById("submitButton").style.display = "none"
+                        }
+                    } 
+                }
+            }
+                if (document.getElementById("label").textContent !== `Well done! ${gessedLetter} is in the word!` && document.getElementById("label").textContent !== `Sorry, ${gessedLetter} is already in the word. Please choose another letter.` && document.getElementById("label").textContent !== "Please enter one character."){
+                    document.getElementById("label").textContent = `Sorry, ${gessedLetter} is not in the word.`
+                    for (let l = 0; l < wrongArray.length; l++) {
+                        if (wrongArray.indexOf(guessedLetter) === l) {
+                            document.getElementById("label").textContent = `You have already chosen ${guessedLetter}, and it is wrong.`
+                            break
+                        } 
+                    }
+                    if(document.getElementById("label").textContent === `Sorry, ${gessedLetter} is not in the word.`){
+                        wrongArray.push(guessedLetter)
+                        numberOfTries--
+                    }
+                }
+                if (numberOfTries <= 0) {
+                    document.getElementById("booboo").textContent = `Game over! The word is ${randomWord}.` 
+                    document.getElementById("bottun").style.display = "block"
+                    document.getElementById("baabaa").style.display = "none"
+                    document.getElementById("input").style.display = "none"
+                    document.getElementById("label").style.display = "none"
+                    document.getElementById("submitButton").style.display = "none"
+                } else{
+                    document.getElementById("booboo").textContent = `Number of tries left: ${numberOfTries}`
+                    document.getElementById("baabaa").textContent = `Letters wrongly guessed: ${wrongArray.join(", ")}`
+                }
+                    }
+                     
+    </script>
+</body>
+</html>
