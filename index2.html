@@ -80,7 +80,7 @@
         var wrongArray = []
         var numberOfTries = 6
         var wordsArray = ["banana","coconut","chicken","hangman","table","word","chair","computer","bread","plate","code","game","nuts","orange","yellow"];
-        var randomWord = wordsArray[Math.floor(Math.random()*6)];
+        var randomWord = wordsArray[Math.floor(Math.random()*wordsArray.length)];
         var answerArray = [];
         for (let i = 0; i < randomWord.length; i++) {
             answerArray[i] = "_"
@@ -136,7 +136,7 @@
                     document.getElementById("label").style.display = "none"
                     document.getElementById("submitButton").style.display = "none"
                 } else{
-                    document.getElementById("booboo").textContent = `Number of tries left: ${numberOfTries}`
+                    document.getElementById("booboo").textContent = `Number of tries: ${numberOfTries}`
                     document.getElementById("baabaa").textContent = `Letters wrongly guessed: ${wrongArray.join(", ")}`
                 }
                     }            
